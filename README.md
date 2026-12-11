@@ -1,15 +1,16 @@
+
 <div align="center">
 
-# 🦴 Arthocare
-### AI-Driven Medical Application for Arthritis Management
+# 🦴 ArthoCare
+### AI-Driven Mobile Application for Rheumatoid Arthritis Management
 
-[![Platform](https://img.shields.io/badge/Platform-Android%20%7C%20iOS-blue)](https://github.com/HEERHARISH1/arthocare)
-[![ML Model](https://img.shields.io/badge/ML%20Accuracy-85%25%2B-green)](https://github.com/HEERHARISH1/arthocare)
-[![License](https://img.shields.io/badge/License-MIT-yellow)](LICENSE)
-[![Status](https://img.shields.io/badge/Status-In%20Development-orange)](https://github.com/HEERHARISH1/arthocare)
-[![FAST-NUCES](https://img.shields.io/badge/Institution-FAST--NUCES%20Islamabad-red)](https://isb.nu.edu.pk/)
+![Platform](https://img.shields.io/badge/Platform-Android-blue)
+![Frontend](https://img.shields.io/badge/Frontend-React%20Native-61DAFB)
+![Backend](https://img.shields.io/badge/Backend-Python-green)
+![Status](https://img.shields.io/badge/Status-Completed-success)
+![FAST-NUCES](https://img.shields.io/badge/Institution-FAST--NUCES%20Islamabad-red)
 
-*Empowering arthritis patients with AI-powered self-monitoring, early detection, and personalized care — right from their smartphone.*
+*Helping arthritis patients monitor joint mobility, anticipate flare-ups and manage their condition through smartphone-based assessments.*
 
 </div>
 
@@ -20,65 +21,95 @@
 - [About](#-about)
 - [Problem Statement](#-problem-statement)
 - [Features](#-features)
+- [Prediction Pipeline](#-prediction-pipeline)
 - [Tech Stack](#-tech-stack)
 - [Architecture](#-architecture)
-- [Installation](#-installation)
+- [Performance Optimisation](#-performance-optimisation)
+- [Testing and Evaluation](#-testing-and-evaluation)
+- [Limitations and Future Work](#-limitations-and-future-work)
 - [Team](#-team)
-- [Project Supervision](#-project-supervision)
-- [Project Timeline](#-project-timeline)
-- [Current Status](#-current-status)
-- [Future Enhancements](#-future-enhancements)
-- [Known Issues](#-known-issues)
-- [Contributing](#-contributing)
-- [License](#-license)
-- [Acknowledgments](#-acknowledgments)
-- [Contact](#-contact--support)
+- [Project Outcome](#-project-outcome)
 
 ---
 
 ## 🏥 About
 
-**Arthocare** is an AI-powered mobile application (Android/iOS) designed to provide end-to-end clinical support for arthritis patients. It leverages computer vision and machine learning to analyze joint images, detect inflammation levels, track symptom progression, deliver personalized exercise recommendations, and manage medication reminders — all from a smartphone.
+**ArthoCare** is a mobile application designed to support patients with rheumatoid arthritis (RA) through at-home joint mobility assessments, symptom monitoring and short-term flare-up risk prediction.
 
-This is a **Final Year Project (FYP)** developed at FAST-NUCES, Islamabad (September 2025 – June 2026).
+The application combines lifestyle and demographic information, camera-based joint assessments and environmental weather data to estimate individual flare-up risks over 24, 48 and 72-hour forecast horizons.
+
+ArthoCare was developed as a three-person **Final Year Project (FYP)** at FAST-NUCES, Islamabad, from September 2025 to June 2026.
+
+The application is a research prototype intended to support patient self-monitoring rather than replace professional medical diagnosis or treatment.
 
 ---
 
 ## ❓ Problem Statement
 
-Arthritis patients face significant challenges in:
-- **Early detection** — lack of accessible diagnostic tools outside clinics
-- **Severity monitoring** — no easy way to track disease progression at home
-- **Daily management** — difficulty maintaining exercise routines and medication schedules
-- **Doctor communication** — limited structured data sharing with healthcare providers
+Rheumatoid arthritis patients experience unpredictable flare-ups that can cause increased pain, stiffness and reduced joint mobility.
 
-Existing solutions lack AI-driven personalized care and real-time symptom tracking via mobile platforms, especially for underserved communities.
+Patients face several challenges:
+
+- Limited access to specialised healthcare facilities.
+- Difficulty anticipating flare-ups before symptoms intensify.
+- Lack of accessible tools for measuring joint mobility at home.
+- Difficulty monitoring symptoms between clinical appointments.
+- Limited integration of lifestyle, environmental and biomechanical information into risk assessments.
+
+ArthoCare aims to address these challenges through a unified mobile application that supports proactive condition management.
 
 ---
 
 ## ✨ Features
 
-### 🤖 AI-Powered Joint Analysis
-- Computer vision model trained on medical imaging datasets
-- Real-time inflammation detection from smartphone camera
-- Severity classification: **Mild · Moderate · Severe**
-- TensorFlow Lite integration for on-device (edge) inference
+### 📷 RALens — Camera-Based Joint Assessment
 
-### 📊 Symptom Tracking Dashboard
-- Daily pain level monitoring
-- Movement range tracking
-- Visual analytics and trend graphs
-- Data export for sharing with doctors
+- Smartphone camera-based range-of-motion (ROM) assessment.
+- Body and hand landmark detection using MediaPipe.
+- Joint angle computation using vector geometry.
+- Automatic calibration and temporal smoothing.
+- Visual positioning guides for joint examinations.
+- Image preprocessing to improve landmark detection under challenging lighting conditions.
+- Joint-specific vulnerability scoring based on mobility measurements.
 
-### 💊 Personalized Care Recommendations
-- ML-based exercise suggestions tailored to severity level
-- Medication reminders with dosage tracking
-- Diet recommendations based on user profile
+### 🧬 Lifestyle and Demographic Risk Assessment
 
-### 🩺 Doctor-Patient Communication
-- Secure data sharing with healthcare providers
-- Appointment scheduling and reminders
-- Progress report generation
+- Collection of demographic and lifestyle information.
+- Population-level rheumatoid arthritis risk estimation.
+- Symptom severity assessment using patient-reported outcomes.
+- Two-stage logistic regression modelling.
+- Incorporation of patient data collected in collaboration with the GIMES research institute.
+
+### 🌦️ Weather-Based Flare Prediction
+
+- Current and forecast weather data retrieved through the OpenWeatherMap API.
+- Analysis of changes in temperature, humidity and atmospheric pressure.
+- Integration of weather conditions with patient-reported symptoms.
+- Flare-up risk estimation for 24, 48 and 72-hour forecast horizons.
+
+### 📊 Risk Assessment and Dashboard
+
+- Joint-specific flare risk estimation.
+- Low, moderate and high-risk classifications.
+- Visual representation of affected joints.
+- Symptom logging and personalised risk summaries.
+- Recommendations based on estimated risk levels.
+
+---
+
+## 🧠 Prediction Pipeline
+
+ArthoCare uses multiple computational models to assess rheumatoid arthritis risk, symptom severity and short-term flare-up likelihood.
+
+| Stage | Component | Approach |
+|---|---|---|
+| Stage 1 | Population Risk Screening | Logistic regression with SMOTEENN resampling, trained on NHANES 2011–2020 data |
+| Stage 2 | Symptom Severity Assessment | L2-regularised logistic regression incorporating patient-reported outcomes |
+| Stage 3 | Weather-Based Flare Prediction | Logistic regression using meteorological changes and symptom features |
+| RALens | Joint Vulnerability Assessment | MediaPipe landmark detection, geometric angle computation and ROM-based scoring |
+| Joint Fusion | Joint-Specific Flare Risk | Multiplicative combination of joint vulnerability and weather-based flare probability |
+
+The lifestyle models estimate baseline rheumatoid arthritis risk and symptom severity, while the weather and RALens modules contribute to short-term joint-specific flare risk estimation.
 
 ---
 
@@ -86,86 +117,145 @@ Existing solutions lack AI-driven personalized care and real-time symptom tracki
 
 | Layer | Technology |
 |---|---|
-| **Mobile Frontend** | React Native |
-| **ML Model** | TensorFlow, TensorFlow Lite, MobileNetV2 (Transfer Learning) |
-| **Computer Vision** | OpenCV, CNN for joint image classification |
-| **Backend API** | Flask (Python) |
-| **Database** | Firebase (cloud), SQLite (local) |
-| **Authentication** | Firebase Auth |
-| **Deployment** | On-device inference (TensorFlow Lite) |
-| **Other Tools** | Android Studio, Python, Kotlin |
+| Mobile Frontend | React Native |
+| Native Android Integration | Kotlin, Android SDK |
+| Backend | Python, REST APIs |
+| Machine Learning | Scikit-learn, Logistic Regression |
+| Class Imbalance Handling | SMOTEENN, Imbalanced-learn |
+| Computer Vision | MediaPipe, OpenCV |
+| Numerical Computing | NumPy |
+| Data Processing | Pandas |
+| Database | Firebase, Supabase (PostgreSQL) |
+| Authentication | Firebase Authentication |
+| Weather Integration | OpenWeatherMap API |
+| Development Tools | Android Studio |
 
 ---
 
 ## 🏗️ Architecture
 
+```mermaid
+flowchart TD
+    A["Mobile Application<br/>React Native + Kotlin"]
+
+    A --> B["Lifestyle and Symptom Data"]
+    A --> C["RALens Camera Assessment"]
+    A --> D["Location and Weather Data"]
+
+    B --> E["Population Risk Model"]
+    E --> F["Symptom Severity Model"]
+
+    C --> G["MediaPipe + OpenCV"]
+    G --> H["Joint Angle and ROM Computation"]
+    H --> I["Joint Vulnerability Score"]
+
+    D --> J["OpenWeatherMap API"]
+    J --> K["Weather Feature Engineering"]
+    K --> L["Weather-Based Flare Model"]
+
+    I --> M["Joint Flare Risk Fusion"]
+    L --> M
+
+    F --> N["Backend API"]
+    M --> N
+
+    N <--> O["Firebase / Supabase"]
+    N --> P["Risk Dashboard and Recommendations"]
+    P --> A
 ```
-┌─────────────────────────────────────────────┐
-│              Mobile App (React Native)       │
-│  ┌──────────┐  ┌──────────┐  ┌───────────┐  │
-│  │ Joint    │  │Symptom   │  │Medication │  │
-│  │ Scanner  │  │Tracker   │  │Reminders  │  │
-│  └────┬─────┘  └────┬─────┘  └─────┬─────┘  │
-└───────┼─────────────┼──────────────┼─────────┘
-        │             │              │
-        ▼             ▼              ▼
-┌───────────────────────────────────────────┐
-│           Flask REST API (Backend)         │
-│  ┌──────────────┐    ┌───────────────────┐ │
-│  │ CV Pipeline  │    │  Firebase (Auth + │ │
-│  │ (OpenCV +    │    │  Cloud Storage)   │ │
-│  │  TFLite)     │    └───────────────────┘ │
-│  └──────────────┘                          │
-└───────────────────────────────────────────┘
-        │
-        ▼
-┌───────────────────────────────────────────┐
-│         ML Model (TensorFlow Lite)         │
-│  CNN + MobileNetV2 — 85%+ Accuracy         │
-│  Severity: Mild | Moderate | Severe        │
-└───────────────────────────────────────────┘
-```
+
+The application follows a modular architecture in which individual prediction and assessment components are integrated through backend APIs.
 
 ---
 
-## ⚙️ Installation
+## ⚡ Performance Optimisation
 
-### Prerequisites
-- Node.js >= 16
-- Python >= 3.9
-- Android Studio / Xcode
-- Firebase account
-- React Native CLI
+Several engineering challenges were encountered during the development of RALens, particularly around landmark detection reliability and computational efficiency.
 
+### Landmark Detection
 
-### Backend Setup (Flask API)
-```bash
-cd backend
-pip install -r requirements.txt
-python app.py
-```
+Poor lighting, dark clothing and partial joint occlusion affected landmark detection.
 
-### Mobile App Setup (React Native)
-```bash
-cd mobile
-npm install
-npx react-native run-android   # For Android
-npx react-native run-ios       # For iOS
-```
+The following techniques were implemented:
 
-### Environment Variables
-Create a `.env` file in `/backend`:
-```
-FIREBASE_API_KEY=your_key
-FIREBASE_PROJECT_ID=your_project_id
-MODEL_PATH=./models/arthocare_model.tflite
-```
+- Contrast enhancement and histogram equalisation.
+- Visual guides to help users position their joints correctly.
+- Temporal smoothing to reduce fluctuations in landmark measurements.
+- Calibration mechanisms to establish reference joint positions.
 
+### Computational Efficiency
 
+Repeatedly launching the computer vision script introduced substantial startup delays and computational overhead.
 
+Optimisations included:
+
+- Running the inference script as a persistent local API.
+- Restricting frame processing to regions surrounding the target joint.
+- Skipping selected video frames to reduce computational load.
+- Reducing unnecessary processing during joint assessments.
+
+---
+
+## 🧪 Testing and Evaluation
+
+The project incorporated module-level unit testing and end-to-end integration testing.
+
+Testing covered:
+
+- Joint angle computation and range-of-motion measurements.
+- Landmark detection under challenging lighting conditions.
+- Calibration and temporal smoothing.
+- Model input handling and risk classification.
+- Weather API integration.
+- Joint risk fusion and dashboard integration.
+
+The project used the NHANES dataset alongside patient data collected in collaboration with the GIMES research institute.
+
+A preliminary end-to-end evaluation was conducted on three held-out patients, with flare outcomes assessed through clinical follow-up.
+
+Although the evaluation demonstrated the functionality of the integrated pipeline, the limited sample size prevents broader conclusions about clinical effectiveness.
+
+---
+
+## 🔮 Limitations and Future Work
+
+- Expanding patient datasets across different geographical regions.
+- Collecting longitudinal patient data to improve personalised predictions.
+- Improving landmark detection under variable lighting and occlusion.
+- Further reducing mobile inference latency and resource consumption.
+- Extending range-of-motion assessments to additional joints.
+- Exploring temporal machine learning models for symptom forecasting.
+- Integrating wearable devices for continuous monitoring.
+- Conducting larger independent clinical evaluations.
+
+---
+
+## 👥 Team
+
+| Team Member | Primary Contributions |
+|---|---|
+| Raja Hamza Asad | RALens development, database design, backend development, ML integration and performance optimisation |
+| Umema Ashar | Lifestyle risk modelling, symptom severity modelling and patient data collection |
+| Heer Lohana | Weather-based flare prediction, API integration, joint risk fusion and patient data collection |
+
+### Project Supervision
+
+**Dr. Faisal Cheema**
+
+Department of Computer Science  
+FAST-NUCES, Islamabad
+
+---
+
+## 🎓 Project Outcome
+
+- Successfully developed and demonstrated an integrated mobile application prototype.
+- Combined multiple prediction and computer vision components within a unified software system.
+- Incorporated real patient data through collaboration with the GIMES research institute.
+- Received an **A+ grade in both phases of the Final Year Project**.
 
 ---
 
 <div align="center">
-<sub>© 2026 Arthocare Team | FAST-NUCES Islamabad | Final Year Project</sub>
+<sub>© 2026 ArthoCare Team | FAST-NUCES Islamabad | Final Year Project</sub>
 </div>
